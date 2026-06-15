@@ -1,0 +1,120 @@
+sources:
+  - name: demo_src
+    description: Данные из БД Авиаперелетов
+    tables:
+      - name: boarding_passes
+        description: Посадочные талоны
+        columns:
+        - name: ticket_no
+          description: Номер билета
+          tests:
+            - not_null
+        - name: flight_id
+          description: Идентификатор рейса
+          tests:
+            - not_null
+        - name: boarding_no
+          description: Номер посадочного талона
+          tests:
+            - not_null
+        - name: seat_no
+          description: Номер места
+          tests:
+            - not_null
+        data_tests:
+          - unique:
+              column_name: "(ticket_no || '-' || flight_id)"
+      - name: flights
+        description: Рейсы
+        columns:
+        - name: flight_id
+          description: Идентификатор рейса (Суррогатный ключ)
+          tests:
+            - not_null
+            - unique
+        - name: flight_no
+          description: Номер маршрута
+          tests:
+            - not_null
+        - name: status
+          description: Статус рейса
+          datatests:
+            - not_null
+            - accepted_values:
+                values: ['Scheduled', 'On Time', 'Delayed', 'Boarding', 'Departed', 'Arrived', 'Cancelled']
+        - name: scheduled_departure
+          description: Время вылета по расписанию
+          tests:
+            - not_null
+        - name: scheduled_arrival
+          description: Время прилёта по расписанию
+          tests:
+            - not_null
+        - name: actual_departure
+          description: Фактическое время вылета
+        - name: actual_arrival
+          description: Фактическое время прилёта
+        - name: departure_airport
+          description: Аэропорт вылета
+          tests:
+            - not_null
+        - name: arrival_airport
+          description: Аэропорт прилета
+          tests:
+            - not_null
+        - name: aircraft_code
+          description: Код самолета
+          tests:
+            - not_null
+        data_tests:
+          - unique:
+              column_name: "(flight_no || '-' || scheduled_departure)"
+        freshness:
+          warn_after:
+            count: 4000
+            period: day
+          error_after:
+            count: 4100
+            period: day
+          filter: actual_departure in not_null
+        loaded_at_field: actual_departure::timestamp
+      - name: ticket_flights
+        description: "Билеты (в полете)"
+        columns:
+        - name: ticket_no
+          description: Номер билета
+          tests:
+            - not_null
+        - name: flight_id
+          description: ID рейса
+          tests:
+            - not_null
+        - name: fare_conditions
+          description: Условия обслуживания
+          tests:
+            - not_null
+        - name: amount
+          description: Количество
+          tests:
+            - not_null               
+      - name: tickets
+        description: Билеты
+        columns:
+        - name: ticket_no
+          description: Номер билета
+          tests:
+            - not_null
+        - name: book_ref
+          description: Ссылка на бронирование
+          tests:
+            - not_null
+        - name: passenger_id
+          description: ID пассажира
+          tests:
+            - not_null
+        - name: passenger_name
+          description: ФИО пассажира
+          tests:
+            - not_null
+        - name: contact_data
+          description: Контакты

@@ -1,0 +1,38 @@
+sources:
+  - name: demo_src
+    description: Данные из БД Авиаперелетов
+    tables:
+      - name: aircrafts
+        description: Модели самолетов
+        columns:
+        - name: aircraft_code
+          description: Код модели самолета
+          tests:
+            - not_null
+            - unique
+        - name: model
+          description: Наименование модели самолета
+        - name: range
+          description: Дальность полета
+      - name: airports
+        description: Аэропорты
+        columns:
+        - name: airport_code
+          description: Код аэропорта
+        - name: airport_name
+          description: Наименование аэропорта
+        - name: city
+          description: Город
+        - name: coordinates
+          description: Координаты
+        - name: timezone
+          description: Часовой пояс
+      - name: seats
+        description: Места в самолетах
+        columns:
+        - name: aircraft_code
+          description: Код модели самолета
+        - name: seat_no
+          description: Номер места
+        - name: fare_conditions
+          description: Условия обслуживания
