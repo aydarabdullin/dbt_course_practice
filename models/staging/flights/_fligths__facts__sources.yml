@@ -2,6 +2,18 @@ sources:
   - name: demo_src
     description: Данные из БД Авиаперелетов
     tables:
+      - name : bookings
+        description: Бронирования билетов
+        columns:
+        - name: book_ref
+          description: Номер бронирования
+          tests:
+            - unique
+            - not_null
+        - name: book_date
+          description: Дата бронирования
+        - name: total_amount
+          description: Полная сумма бронирования
       - name: boarding_passes
         description: Посадочные талоны
         columns:
